@@ -212,7 +212,7 @@ curl -X POST https://echo.dorimu.cn/push/{push_id} \
 决策任务用于创建需要用户确认/审批的交互场景（如发布审批、告警确认）。流程：
 
 1. 通过 Webhook 创建决策任务 → 用户在客户端收到通知
-2. 用户做出选择 → 任务状态变更
+2. 用户点选一个按钮，或直接回复最多 500 字的文字 → 任务状态变更
 3. 你的服务通过轮询、长轮询或 WebSocket 获取结果
 
 ### POST `/push/{push_id}/decision`
@@ -278,7 +278,8 @@ curl -X POST https://echo.dorimu.cn/push/{push_id}/decision \
 | `title` | `string` | 任务标题 |
 | `state` | `string` | 状态：`pending` / `decided` / `expired` / `escalated` |
 | `default_policy` | `string` | 超时策略 |
-| `decision_key` | `string` | 用户选择的选项 key（未决时为空） |
+| `decision_key` | `string` | 用户点选的选项 key；文字作答时省略 |
+| `reply_text` | `string` | 用户直接回复的文字，仅文字作答时返回 |
 | `decided_by` | `string` | 决策者 ID（未决时为空） |
 | `decided_at` | `string` | 决策时间（RFC3339，可选） |
 | `expires_at` | `string` | 过期时间（RFC3339） |
