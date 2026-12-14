@@ -2,7 +2,7 @@
   <img src="site/public/favicon.png" width="84" height="84" alt="">
 </p>
 
-<h1 align="center">Echo酱</h1>
+<h1 align="center">Echo酱 · EchoNotify</h1>
 
 <p align="center"><strong>简单、高效的消息推送服务</strong></p>
 
@@ -21,7 +21,7 @@ Echo酱 支持 **Android、HarmonyOS、iOS 和网页端**。你可以用它接�
 2. 登录[网页工作台](https://echo.dorimu.cn/dashboard/user/)，点击右上角的账号菜单，选择「首次推送向导」。
 3. 创建一个普通频道，选择接收通知的手机，填写标题和正文并发送。
 
-要自动发送通知，请查看[脚本示例](docs/guide/getting-started.md#推送消息)或[监控工具接入指南](docs/api/third-party-services/README.md)。
+要自动发送通知，请查看[脚本示例](docs/guide/getting-started.md#推送消息)或[第三方服务接入](docs/api/third-party-services/README.md)。
 
 ## 常用功能
 
@@ -43,8 +43,8 @@ Echo酱 支持 **Android、HarmonyOS、iOS 和网页端**。你可以用它接�
 
 ## 支持与反馈
 
-[通知问题排查](docs/support/troubleshooting.md) · [常见问题](docs/support/faq.md) · [配额](docs/about/quotas.md) · [QQ 交流群](docs/about/community.md) · [已有问题](https://github.com/Dorimui/push-docs/issues) · [提交反馈](https://github.com/Dorimui/push-docs/issues/new/choose) · [邮件联系](mailto:echo@dorimu.cn)
+[通知问题排查](docs/support/troubleshooting.md) · [常见问题](docs/support/faq.md) · [配额](docs/about/quotas.md) · [QQ 交流群](docs/about/community.md) · [已有问题](https://github.com/DorimuLabs/EchoNotify/issues) · [提交反馈](https://github.com/DorimuLabs/EchoNotify/issues/new/choose) · [邮件联系](mailto:echo@dorimu.cn)
 
 ---
 
-[在线文档](https://echo.dorimu.cn/) · [近期更新](docs/support/updates.md) · ISC © [dorimu](https://github.com/dorimui)
+[在线文档](https://echo.dorimu.cn/) · [近期更新](docs/support/updates.md) · [Dorimu Labs](https://github.com/DorimuLabs) · ISC © dorimu

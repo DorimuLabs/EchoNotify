@@ -3,7 +3,7 @@
 | 要实现的功能 | 接入方式 |
 | --- | --- |
 | 发送通知 | [Webhook API](api.md#消息推送) |
-| 接收监控告警 | [通用 Webhook](third-party-services/README.md) |
+| 接收监控告警 | [第三方服务接入](third-party-services/README.md) |
 | 发起决策 | [决策 API](decision-api.md) |
 | 收发机器人消息 | [Robot API](robot-api.md) |
 | 查询、管理消息和投递记录 | [消息中心 API](message-api.md) |

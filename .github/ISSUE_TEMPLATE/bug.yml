@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        提交前请搜索[已有问题](https://github.com/Dorimui/push-docs/issues)。账号和隐私问题请通过 App 或邮件联系 echo@dorimu.cn。
+        提交前请搜索[已有问题](https://github.com/DorimuLabs/EchoNotify/issues)。账号和隐私问题请通过 App 或邮件联系 echo@dorimu.cn。
         请勿公开密码、验证码、令牌、密钥、完整推送地址或设备标识。
   - type: dropdown
     id: client

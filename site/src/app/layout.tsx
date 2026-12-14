@@ -4,7 +4,7 @@ import { GuideSearch } from '@/components/guide-search'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'Echo酱 · 使用指南与开发者文档', template: '%s | Echo酱' },
+  title: { default: 'Echo酱 · EchoNotify 使用指南与开发者文档', template: '%s | Echo酱' },
   description: 'Echo酱多端消息推送，支持 Android、HarmonyOS、iOS 和网页端。',
   icons: { icon: '/favicon.png' },
 }

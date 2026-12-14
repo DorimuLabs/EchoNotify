@@ -10,7 +10,7 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
       tree={tree}
       nav={layoutOptions.nav}
       tabs={sections}
-      githubUrl="https://github.com/dorimui/push-docs"
+      githubUrl="https://github.com/DorimuLabs/EchoNotify"
       links={[
         { ...apiMenu, on: 'nav' },
         {

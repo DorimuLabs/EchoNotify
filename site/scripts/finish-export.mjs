@@ -16,8 +16,9 @@ for (const name of readdirSync(guides, { recursive: true })) {
     copyFileSync(join(guides, name), join(guides, dirname(name) + '.html'))
   }
   // Windows 可能把动态路由的预取文件导出到子目录，浏览器按点分文件名请求。
-  const [slug, segment, ...rest] = name.split(sep)
-  if (segment === '__next.guide' && name.endsWith('.txt')) {
-    copyFileSync(join(guides, name), join(guides, slug, [segment, ...rest].join('.')))
+  const parts = name.split(sep)
+  const segment = parts.indexOf('__next.guide')
+  if (segment > 0 && name.endsWith('.txt')) {
+    copyFileSync(join(guides, name), join(guides, ...parts.slice(0, segment), parts.slice(segment).join('.')))
   }
 }

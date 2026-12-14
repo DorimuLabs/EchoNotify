@@ -22,12 +22,10 @@ npm run docs:dev
 ## 新增文档
 
 1. 打开 `docs/` 下的对应分类，新建 `.md` 文件。首行填写一级标题，文档之间使用相对链接。
-2. 把新页面加入 [GitHub 文档目录](../docs/README.md)和[网站导航](src/lib/navigation.tsx)。
+2. 第三方服务教程只需放在 [third-party-services](../docs/api/third-party-services/) 目录，并在该目录的 `README.md` 服务列表里添加链接。其他页面请加入 [GitHub 文档目录](../docs/README.md)和[网站导航](src/lib/navigation.tsx)。
 3. 打开两端的页面，检查正文、代码示例和链接。
 
 <sub>* 文档网址会省略一级分类。例如，`docs/api/signing.md` 对应 `/guide/signing`。</sub>
-
-新增第三方服务教程时，请将文件放在 [third-party-services](../docs/api/third-party-services/) 下，并在网站导航的 `services` 中登记页面路径。
 
 [转换脚本](scripts/guides.mjs) 会把相邻的折叠示例转成代码页签，把单独成行的接口路径转成可复制的卡片。请直接修改原文，构建时会重写 `.generated/` 下的文件。
 

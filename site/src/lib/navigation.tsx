@@ -15,7 +15,6 @@ export const apiMenu = {
   text: 'API 参考',
   items: apis.map(({ name, url }) => ({ text: name, url })),
 }
-const services = ['third-party-services'].map(page)
 
 export const tree: Root = {
   name: 'Echo酱',
@@ -32,8 +31,7 @@ export const tree: Root = {
       type: 'folder', name: '开发者接入', icon: <FileCode2 />, defaultOpen: true,
       children: [
         page('integrations'), page('playground'), apis[0], page('deep-links'), page('signing'),
-        ...apis.slice(1), page('mcp'),
-        { type: 'folder', name: '第三方服务接入', defaultOpen: true, children: services },
+        ...apis.slice(1), page('mcp'), page('third-party-services'),
       ],
     },
     {
@@ -49,8 +47,10 @@ export const tree: Root = {
 
 export const sections = tree.children.flatMap(group => {
   if (group.type !== 'folder') return []
-  const pages = group.children.flatMap(node => node.type === 'folder' ? node.children : [node])
-  const urls = pages.flatMap(item => item.type === 'page' ? [item.url] : [])
+  const urls = group.children.flatMap(item => item.type === 'page' ? [item.url] : [])
+  // 服务详情归入所属栏目，侧栏只展示栏目入口。
+  const children = source.getPages().filter(p => urls.some(url => p.url.startsWith(url + '/')))
+  urls.push(...children.map(p => p.url))
   return [{ title: group.name, icon: group.icon, url: urls[0], urls: new Set(urls) }]
 })
 

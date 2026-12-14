@@ -119,7 +119,7 @@ export function GuideHome() {
         <Link href="/guide/faq">常见问题</Link>
         <Link href="/guide/faq#feedback">提交反馈</Link>
         <a href="mailto:echo@dorimu.cn">联系支持</a>
-        <a href="https://github.com/dorimui/push-docs">GitHub <ArrowUpRight size={13}/></a>
+        <a href="https://github.com/DorimuLabs/EchoNotify">GitHub <ArrowUpRight size={13}/></a>
       </footer>
     </main>
   )

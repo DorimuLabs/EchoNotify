@@ -30,6 +30,8 @@ function renderPage(file, text, files) {
   const raw = lines.join('\n').trim()
     .replace(/^```[^\n]*\n[\s\S]*?^```$/gm, code => `@@CODE${blocks.push(code) - 1}@@`)
     .replace(/\n+---\n+\[返回文档目录\]\(.+?\)$/, '')
+    // GitHub 从仓库根目录读取图片，导出站点使用 public 下的同一份文件。
+    .replace(/\]\((?:\.\.\/)+site\/public\/echo-docs\//g, '](/echo-docs/')
     .replace(/\]\(([^):#\s]+\.md)(#[^)]*)?\)/g, (_, href, hash) => {
       const dest = posix.join(posix.dirname(file), href)
       if (!files.has(dest)) throw new Error(`${file} 引用了不存在的文档 ${href}`)
@@ -50,7 +52,7 @@ function renderPage(file, text, files) {
     body = "import WebhookPlayground from '@/components/webhook-playground'\n\n" +
       body.replace(/^\[打开在线调试\]\(.+\)\n\n(?:\d+\. .+\n)+/m, '<WebhookPlayground />\n')
   }
-  const markdown = (heading + '\n\n' + restore(raw)).replaceAll('](/guide/', '](https://echo.dorimu.cn/guide/')
+  const markdown = (heading + '\n\n' + restore(raw)).replace(/\]\(\/(guide|echo-docs)\//g, '](https://echo.dorimu.cn/$1/')
   return { slug, title: heading.slice(2).trim(), body: restore(body).trim(), markdown }
 }
 

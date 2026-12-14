@@ -26,10 +26,7 @@
 | [决策 API](api/decision-api.md) | 发起决策 |
 | [Robot API](api/robot-api.md) | 收发机器人消息 |
 | [MCP 接入](api/mcp.md) | 通过 AI 助手调用 Echo酱 |
-
-### 第三方服务接入
-
-- [通用 Webhook](api/third-party-services/README.md)
+| [第三方服务接入](api/third-party-services/README.md) | 接收监控告警和自动化任务通知 |
 
 ## 支持与反馈
 

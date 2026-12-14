@@ -58,13 +58,13 @@ Android 通用安装包包含 vivo 账号授权服务，`GET_ACCOUNTS` 由这项
 >
 > 请勿公开访问令牌、签名密钥或完整的推送地址。记得同时检查截图、请求示例和日志。
 
-先搜索[已有问题](https://github.com/Dorimui/push-docs/issues)。如果没有相同的反馈，请按用途选择表单。
+先搜索[已有问题](https://github.com/DorimuLabs/EchoNotify/issues)。如果没有相同的反馈，请按用途选择表单。
 
 | 表单 | 填写内容 |
 | --- | --- |
-| [问题反馈](https://github.com/Dorimui/push-docs/issues/new?template=bug.yml) | 选择客户端和相关功能，说明实际现象和复现步骤 |
-| [功能建议](https://github.com/Dorimui/push-docs/issues/new?template=feature.yml) | 描述使用场景和希望改进的功能 |
-| [文档反馈](https://github.com/Dorimui/push-docs/issues/new?template=documentation.yml) | 提供页面链接或章节名称，指出需要修改的内容 |
+| [问题反馈](https://github.com/DorimuLabs/EchoNotify/issues/new?template=bug.yml) | 选择客户端和相关功能，说明实际现象和复现步骤 |
+| [功能建议](https://github.com/DorimuLabs/EchoNotify/issues/new?template=feature.yml) | 描述使用场景和希望改进的功能 |
+| [文档反馈](https://github.com/DorimuLabs/EchoNotify/issues/new?template=documentation.yml) | 提供页面链接或章节名称，指出需要修改的内容 |
 
 <sub>* 反馈推送或来电问题时，请附上设备型号、App 版本、发送时间、时区和消息 ID（`message_id`）。</sub>
 
