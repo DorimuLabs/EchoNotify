@@ -8,7 +8,7 @@
   },
   "scripts": {
     "docs:dev": "next dev --hostname 127.0.0.1 --port 5173",
-    "docs:build": "next build",
+    "docs:build": "next build && node scripts/finish-export.mjs",
     "docs:preview": "serve out -l tcp://127.0.0.1:5173 --no-clipboard --no-port-switching",
     "typecheck": "tsc --noEmit"
   },

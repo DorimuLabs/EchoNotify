@@ -41,6 +41,10 @@ npm run typecheck
 npm run docs:preview
 ```
 
-发布整个 `site/out/` 目录，保留 `_next/`、`search.json` 和路由数据。配置静态服务器，让带或不带 `.html` 的文档地址都能打开对应页面。
+将 `site/out/` 里的文件和目录一起发布到网站根目录。保留 `echo-docs/`、`guide/`、`markdown/`、`icons/` 和全部页面数据文件。
+
+文档站的脚本和样式位于 `/echo-docs/_next/static/`。同域的 Platform 继续使用 `/_next/`。更新文档时请保留 Platform 的目录。
+
+请用 `npm run docs:build` 完成导出。构建脚本会整理静态资源，并为每篇文档保留两种地址，例如 `/guide/getting-started/` 和 `/guide/getting-started.html`。静态服务器需支持 `index.html` 作为目录首页。
 
 <sub>* 站点使用 Fumadocs 的 [Spacious 布局](https://www.fumadocs.dev/docs/ui/layouts/spacious)。升级时请保留 `fumadocs-ui` 指向 `@fumadocs/base-ui` 的别名，并将后者与 `fumadocs-core` 升到同一版本。</sub>

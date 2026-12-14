@@ -14,7 +14,7 @@ export function GuideSearchTools(props: ComponentProps<typeof FullSearchTrigger>
   const { navItems } = useSpaciousLayout()
   const menu = navItems.find(item => item.type === 'menu')
   const links = menu?.items.filter(item => item.type !== 'custom') ?? []
-  const path = usePathname()
+  const path = usePathname().replace(/\/$/, '').replace(/\.html$/, '')
   const [open, setOpen] = useState(false)
   return (
     <>
