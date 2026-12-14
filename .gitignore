@@ -1,5 +1,18 @@
-node_modules
-docs/.vitepress/cache
-docs/.vitepress/dist
-/.vitepress
-api-reference.md
+# 网站的本地依赖与构建产物
+node_modules/
+.next/
+.source/
+out/
+next-env.d.ts
+*.tsbuildinfo
+/site/.generated/
+
+# 本地文件
+/api-reference.md
+.env*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/

@@ -1,41 +1,76 @@
 name: 功能建议
 description: 提出新功能或改进建议
+title: "[建议] "
 labels: ["enhancement"]
 body:
   - type: dropdown
-    id: module
+    id: client
     attributes:
-      label: 相关模块
+      label: 适用客户端（可多选）
+      multiple: true
       options:
-        - 消息推送
-        - 决策任务
-        - Robot / 聊天
-        - 客户端
+        - 所有客户端
+        - iOS（iPhone）
+        - iPadOS（iPad）
+        - HarmonyOS（原生应用）
+        - Android（vivo、iQOO）
+        - Android（OPPO、一加、realme）
+        - Android（小米、Redmi、POCO）
+        - Android（荣耀）
+        - Android（华为）
+        - Android（其他品牌）
+        - 网页工作台
         - 管理后台
-        - API
-        - 文档
-        - 其他
+        - API 或脚本
+        - MCP 客户端
+        - 其他或不确定
     validations:
       required: true
-  - type: textarea
-    id: description
+  - type: dropdown
+    id: module
     attributes:
-      label: 功能描述
-      description: 描述你希望实现的功能
-      placeholder: 希望支持 Telegram 推送通道...
+      label: 相关功能
+      options:
+        - 注册、登录与账号绑定
+        - 频道与设备管理
+        - 普通推送与系统通知
+        - 电话通知与语音播报
+        - 第三方推送
+        - 免打扰与提醒
+        - 消息列表、搜索与详情
+        - 实时更新与多端同步
+        - 决策消息
+        - Robot 与聊天
+        - Webhook 与 API
+        - 实时连接（WebSocket、SSE）
+        - MCP 接入
+        - 界面与性能
+        - 安装与更新
+        - 其他或不确定
     validations:
       required: true
   - type: textarea
     id: motivation
     attributes:
       label: 使用场景
-      description: 为什么需要这个功能，解决什么问题
+      description: 你想完成什么操作？目前遇到了什么困难？
+      placeholder: 监控告警和日常提醒的铃声相同，锁屏时很难区分。
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 希望如何改进？
+      placeholder: 希望能给不同频道设置不同的通知铃声。
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: 替代方案
-      description: 是否有其他方式可以实现类似效果
-    validations:
-      required: false
+      label: 现有解决办法
+      placeholder: 目前只能拿起手机查看通知来源。
+  - type: textarea
+    id: reference
+    attributes:
+      label: 补充说明或示意图
+      description: 如需上传图片，请先遮住账号、私人消息和凭据。

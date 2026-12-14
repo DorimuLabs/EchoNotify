@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 邮件反馈
-    url: mailto:echo@dorimu.cn
-    about: 通过邮件联系我们
+  - name: 通知问题排查
+    url: https://github.com/Dorimui/push-docs/blob/main/docs/support/troubleshooting.md
+    about: 检查消息同步、通知栏、铃声、振动和来电问题
+  - name: 使用指南
+    url: https://github.com/Dorimui/push-docs/blob/main/docs/README.md
+    about: 查看客户端使用方法、接入示例和 API 参考
+  - name: 账号与隐私问题
+    url: "https://github.com/Dorimui/push-docs/blob/main/docs/support/account.md#协议与反馈"
+    about: 请通过 App 或邮件联系 echo@dorimu.cn，避免在公开 Issue 中填写个人信息

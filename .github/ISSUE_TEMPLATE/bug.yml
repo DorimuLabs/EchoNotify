@@ -1,64 +1,102 @@
-name: Bug 反馈
-description: 报告 Echo酱的问题或异常
+name: 问题反馈
+description: 报告客户端、推送服务或接口异常
+title: "[问题] "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请搜索[已有问题](https://github.com/Dorimui/push-docs/issues)。账号和隐私问题请通过 App 或邮件联系 echo@dorimu.cn。
+        请勿公开密码、验证码、令牌、密钥、完整推送地址或设备标识。
+  - type: dropdown
+    id: client
+    attributes:
+      label: 客户端类型（可多选）
+      multiple: true
+      options:
+        - iOS（iPhone）
+        - iPadOS（iPad）
+        - HarmonyOS（原生应用）
+        - Android（vivo、iQOO）
+        - Android（OPPO、一加、realme）
+        - Android（小米、Redmi、POCO）
+        - Android（荣耀）
+        - Android（华为）
+        - Android（其他品牌）
+        - 网页工作台
+        - 管理后台
+        - API 或脚本
+        - MCP 客户端
+        - 其他或不确定
+    validations:
+      required: true
   - type: dropdown
     id: module
     attributes:
-      label: 问题模块
+      label: 相关功能
       options:
-        - 消息推送
-        - 决策任务
-        - Robot / 聊天
-        - 客户端（鸿蒙）
-        - 客户端（OPPO）
-        - 客户端（小米）
-        - 管理后台
-        - 实时连接（SSE/WS）
-        - 其他
+        - 注册、登录与账号绑定
+        - 频道与设备管理
+        - 普通推送与系统通知
+        - 电话通知与语音播报
+        - 第三方推送
+        - 免打扰与提醒
+        - 消息列表、搜索与详情
+        - 实时更新与多端同步
+        - 决策消息
+        - Robot 与聊天
+        - Webhook 与 API
+        - 实时连接（WebSocket、SSE）
+        - MCP 接入
+        - 界面与性能
+        - 安装与更新
+        - 其他或不确定
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: 问题描述
-      description: 清晰描述你遇到的问题
-      placeholder: 推送消息后设备未收到通知...
+      label: 实际现象
+      placeholder: 手机锁屏后收不到通知，打开 App 却能看到新消息。
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: 复现步骤
-      description: 如何复现这个问题
+      description: 如果问题偶尔出现，请说明发生频率和当时的操作。
       placeholder: |
-        1. 调用 POST /push/{push_id} 发送消息
-        2. 返回 200，status 为 queued
-        3. 设备端未收到推送
+        1. 打开手机上的 Echo酱，开启「推送到此设备」。
+        2. 锁定手机屏幕。
+        3. 打开网页工作台，向该频道发送测试通知。
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: 期望行为
-      placeholder: 设备应在几秒内收到推送通知
-    validations:
-      required: true
+      label: 预期结果
+      placeholder: 锁屏界面显示这条通知。
   - type: textarea
     id: context
     attributes:
-      label: 环境信息
-      description: 相关的设备型号、系统版本、客户端版本等
+      label: 使用环境
+      description: 手机请填写机型、系统和 App 版本。网页请填写浏览器和版本。接口问题请注明请求方法、路径和状态码。
       placeholder: |
-        - 设备：华为 Mate 60
-        - 系统：HarmonyOS 4.0
-        - 客户端版本：1.0.0
-    validations:
-      required: false
+        手机：iPhone 15，iOS 18.5，Echo酱 1.1.2
+        网页：Chrome 136
+        接口：POST /push/{push_id}，HTTP 200
+  - type: textarea
+    id: delivery
+    attributes:
+      label: 消息投递情况
+      description: 反馈推送或来电问题时，请提供发送时间、时区、消息 ID 和投递状态。请勿填写推送 ID。
+      placeholder: |
+        今天 14:30（北京时间）
+        消息 ID（message_id）：
+        投递状态：
+        网页和 App 都能看到消息，手机通知栏没有提醒。
   - type: textarea
     id: logs
     attributes:
-      label: 相关日志或截图
-      description: 如有 API 返回内容、错误截图等请贴在这里
-    validations:
-      required: false
+      label: 日志、截图或录屏
+      description: 上传前请遮住账号、私人消息和凭据。

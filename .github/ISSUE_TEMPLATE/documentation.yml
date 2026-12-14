@@ -1,0 +1,52 @@
+name: 文档反馈
+description: 纠正文档错误，补充接入示例或报告失效链接
+title: "[文档] "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: 反馈位置（可多选）
+      multiple: true
+      options:
+        - GitHub 首页
+        - GitHub 文档
+        - 文档站
+        - 在线调试
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 内容不准确或已过时
+        - 操作步骤不清楚
+        - 代码示例有误
+        - 链接失效
+        - 排版或交互异常
+        - 缺少说明或示例
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 页面链接或章节名称
+      placeholder: 发送第一条通知 → 推送消息
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 遇到了什么问题？
+      description: 如果示例运行失败，请注明使用的语言或终端，并移除密钥、令牌和完整推送地址。
+      placeholder: 跟着示例操作时，找不到复制推送 ID 的入口。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 修改建议
+      placeholder: 建议补充频道详情页的截图，标出复制按钮。
