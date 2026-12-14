@@ -37,4 +37,4 @@
 
 ## 关于
 
-[配额](about/quotas.md) · [作者的话](about/author.md)
+[配额](about/quotas.md) · [交流群](about/community.md) · [作者的话](about/author.md)

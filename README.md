@@ -43,7 +43,7 @@ Echo酱 支持 **Android、HarmonyOS、iOS 和网页端**。你可以用它接�
 
 ## 支持与反馈
 
-[通知问题排查](docs/support/troubleshooting.md) · [常见问题](docs/support/faq.md) · [配额](docs/about/quotas.md) · [已有问题](https://github.com/Dorimui/push-docs/issues) · [提交反馈](https://github.com/Dorimui/push-docs/issues/new/choose) · [邮件联系](mailto:echo@dorimu.cn)
+[通知问题排查](docs/support/troubleshooting.md) · [常见问题](docs/support/faq.md) · [配额](docs/about/quotas.md) · [QQ 交流群](docs/about/community.md) · [已有问题](https://github.com/Dorimui/push-docs/issues) · [提交反馈](https://github.com/Dorimui/push-docs/issues/new/choose) · [邮件联系](mailto:echo@dorimu.cn)
 
 ---
 

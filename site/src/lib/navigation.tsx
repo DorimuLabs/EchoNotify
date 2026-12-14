@@ -42,7 +42,7 @@ export const tree: Root = {
     },
     {
       type: 'folder', name: '关于', icon: <Info />, defaultOpen: true,
-      children: ['quotas', 'author'].map(page),
+      children: ['quotas', 'community', 'author'].map(page),
     },
   ],
 }
