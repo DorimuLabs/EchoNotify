@@ -20,7 +20,7 @@
 | `options[].description` | `string` | 否 | 选项描述，最多 500 个字符 |
 | `default_policy` | `string` | 否 | [超时策略](#超时策略)，默认 `auto_reject` |
 | `expires_in_seconds` | `int64` | 是 | 答复期限，60 至 600 秒 |
-| `idempotency_key` | `string` | 否 | 幂等键，最长 64 字符 |
+| `idempotency_key` | `string` | 否 | 每个任务使用一个唯一编号，最长 64 字符。重试时保持编号和请求内容不变 |
 
 打开「频道管理」，选择频道，复制推送 ID。用它替换示例中的 `YOUR_PUSH_ID`，再运行命令。用户有 5 分钟的时间确认是否执行备份。
 

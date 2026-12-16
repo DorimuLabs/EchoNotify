@@ -5,10 +5,17 @@
 | 服务 | 接收的通知 |
 | --- | --- |
 | [Uptime Kuma](uptime-kuma.md) | 网站故障和恢复提醒 |
+| [Grafana](grafana.md) | 告警触发和恢复提醒 |
+| [Zabbix](zabbix.md) | 故障、进展和恢复提醒 |
+| [1Panel](1panel.md) | 服务器和面板告警 |
+| [GitHub Actions](github-actions.md) | 工作流运行结果 |
+| [App Store Connect](app-store-connect.md) | App 审核和发布状态 |
+| [DeepSeek Harness](deepseek-harness.md) | 无人值守时的任务提醒和决策 |
+| [Notify（Go）](notify.md) | Go 程序发送的通知 |
 
 ## 自定义 Webhook
 
-1. 打开 [Echo酱 网页工作台](https://echo.dorimu.cn/dashboard/user/)，进入「频道管理」。选择接收告警的频道，复制推送 ID。
+1. 登录 [Echo酱网页工作台](https://echo.dorimu.cn/dashboard/user/)，打开「频道管理」，选择接收告警的频道，复制推送 ID。
 2. 打开监控工具，新建 Webhook 通知渠道，按下表填写。
 
 | 设置 | 填写内容 |
@@ -28,9 +35,9 @@
 }
 ```
 
-收到「网站无法访问」通知后，用监控工具的模板变量替换示例文字。将监控项名称和状态填入 `title`，将故障原因和发生时间填入 `content`。
+收到测试通知后，用模板变量替换示例文字。`title` 填监控项名称和状态，`content` 填故障原因和发生时间。
 
-保存渠道。打开告警规则，勾选刚创建的渠道和要接收的提醒，例如「故障」和「恢复」。
+保存渠道后，打开告警规则，勾选刚创建的渠道和要接收的提醒，例如「故障」和「恢复」。
 
 <a name="固定格式的-webhook"></a>
 

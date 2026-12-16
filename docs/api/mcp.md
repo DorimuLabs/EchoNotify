@@ -1,6 +1,29 @@
 # MCP 接入
 
-将 Echo酱 接入 Codex、Claude Code 等支持 Streamable HTTP 和 Bearer 认证的客户端。
+离开电脑前，你可以让 Codex、Claude Code 等 AI 助手通过 Echo酱通知你任务进展，遇到需要你决定的事就等你回复。
+
+## 使用推送 ID
+
+1. 打开[网页工作台](https://echo.dorimu.cn/dashboard/user/)，进入「频道管理」，复制普通频道的推送 ID（Push ID）。
+2. 添加 MCP 服务，选择 Streamable HTTP，填入 `https://echo.dorimu.cn/mcp`。
+3. 将推送 ID 粘贴到 Bearer 令牌栏。手动设置请求头时，请使用 `Authorization: Bearer <推送 ID>`。
+
+<sub>* 如果频道开启了签名校验，请使用[签名 Webhook](signing.md)。需要切换频道、查询投递记录或代为回复决策时，请使用[个人访问令牌](#创建访问令牌)。</sub>
+
+连接后，助手可以使用当前频道的四个工具。
+
+| 用途 | 工具 | 参数 |
+| --- | --- | --- |
+| 发送通知 | `echo.notification.send` | `title` 和 `content` |
+| 发起决策 | `echo.decision.create` | `title`、`options` 和 `expires_in_seconds` |
+| 查询决策 | `echo.decision.get` | `task_id` |
+| 等待回复 | `echo.decision.wait` | `task_id`，可选 `timeout` |
+
+把测试交给 AI 时，可以加上这段要求。
+
+> 测试跑完后，用 Echo酱把结果发给我。如果有测试失败，就通过 Echo酱问我是重跑失败项还是先排查原因，等我回复后再继续。
+
+每项决策的有效期为 60 至 600 秒。每次可等待 1 至 30 秒，默认 25 秒。只要 `is_final` 仍为 `false`，就可以用原来的 `task_id` 继续等待。`decision_key` 返回你选择的选项，`reply_text` 返回你输入的文字。
 
 ## 创建访问令牌
 
@@ -16,7 +39,7 @@
 
 <sub>* 如果只需要选择频道、发送通知和查询投递结果，勾选前三项即可。</sub>
 
-## 设置令牌环境变量
+### 设置令牌环境变量
 
 打开终端，将个人访问令牌保存到环境变量 `PUSHFLOW_MCP_PAT`。请从同一个终端启动客户端。
 
@@ -57,7 +80,7 @@ set /p "PUSHFLOW_MCP_PAT=Echo PAT: "
 
 ## 配置客户端
 
-服务地址为 `https://echo.dorimu.cn/mcp`，传输方式为 Streamable HTTP。客户端通过 `Authorization: Bearer <PAT>` 请求头发送令牌。下面的配置从环境变量中读取令牌。
+以下示例使用 PAT。只接入一个频道时，可以把示例中的 `PUSHFLOW_MCP_PAT` 换成 `ECHO_PUSH_ID`，再将推送 ID 保存到这个环境变量。
 
 ### Codex
 
@@ -93,7 +116,7 @@ bearer_token_env_var = "PUSHFLOW_MCP_PAT"
 
 <a name="tools"></a>
 
-## 常用工具与参数
+## PAT 常用工具
 
 | 任务 | 工具 | 使用方法 |
 |---|---|---|
@@ -126,8 +149,10 @@ bearer_token_env_var = "PUSHFLOW_MCP_PAT"
 
 | 现象 | 处理方式 |
 |---|---|
-| HTTP `401` | 检查 PAT 是否过期或已撤销，确认客户端能读取 `PUSHFLOW_MCP_PAT` |
-| 找不到工具 | 核对令牌权限。例如，发送通知需要 `notification.write` |
+| HTTP `401` | 检查推送 ID 或 PAT，确认客户端能读取对应的环境变量 |
+| HTTP `403` | 检查频道是否需要签名。签名频道请使用 Webhook |
+| 找不到工具 | 更换凭据后刷新工具列表。使用 PAT 时请核对令牌权限 |
+| 等待时提示 `429` | 同一账号最多同时等待 8 次，同一任务最多 2 次。结束多余的等待后再试 |
 | 查不到投递记录 | 确认 `message_id` 来自本次发送的响应，稍后重试 |
 
 ---

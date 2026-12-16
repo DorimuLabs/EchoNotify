@@ -1,21 +1,19 @@
 # Uptime Kuma
 
-Uptime Kuma 可以通过 Echo酱 发送网站故障和恢复通知。
+网站无法访问或恢复正常时，Uptime Kuma 会通过 Echo酱通知你。
 
 ## 添加通知
 
-1. 打开 [Echo酱 网页工作台](https://echo.dorimu.cn/dashboard/user/)，进入「频道管理」。选择普通频道，确认已绑定接收通知的手机，再复制推送 ID。
+1. 登录 [Echo酱网页工作台](https://echo.dorimu.cn/dashboard/user/)，打开「频道管理」，选择未启用签名校验的普通频道，复制推送 ID。
 2. 打开 Uptime Kuma，进入「设置 → 通知」，点击「设置通知」。
 3. 选择通知类型 `Webhook`，将显示名称设为「Echo酱」，HTTP 方法选 `POST`。
 4. 将下面的地址粘贴到「Post URL」，用刚复制的推送 ID 替换 `YOUR_PUSH_ID`。
-
-<sub>* 本教程使用 Uptime Kuma 2.5.13 自带的 Webhook。模板适用于未开启签名校验的普通频道。如果原频道已开启签名校验，请保留原设置，另建测试频道。</sub>
 
 ```text
 https://echo.dorimu.cn/push/YOUR_PUSH_ID
 ```
 
-**分享设置截图前，请遮住地址中的推送 ID。**
+<sub>* 分享截图前，请遮住地址中的推送 ID。</sub>
 
 ## 配置请求体
 
